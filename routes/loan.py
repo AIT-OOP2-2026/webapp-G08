@@ -33,16 +33,16 @@ def add():
     return render_template('loan_add.html')
 
 
-@loan_bp.route('/edit/<int:loan>', methods=['GET', 'POST'])
-def edit(date):
-    loan = Loan.get_or_none(Loan.id == date)
-    if not date:
+@loan_bp.route('/edit/<int:loan_id>', methods=['GET', 'POST'])
+def edit(loan_id):
+    loan = Loan.get_or_none(Loan.id == loan_id)
+    if not loan:
         return redirect(url_for('loan.list'))
 
     if request.method == 'POST':
-        Loan.name = request.form['name']
-        Loan.age = request.form['age']
-        Loan.save()
+        loan.member = request.form['member']
+        loan.book = request.form['book']
+        loan.save()
         return redirect(url_for('loan.list'))
 
-    return render_template('loan_edit.html', date=date)
+    return render_template('loan_edit.html', loan=loan)

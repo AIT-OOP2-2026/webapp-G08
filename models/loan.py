@@ -8,6 +8,7 @@ class Loan(Model):
     book = CharField()
     loan_date = DateTimeField()
     due_date = DateTimeField()
+    
 
     class Meta:
         database = db

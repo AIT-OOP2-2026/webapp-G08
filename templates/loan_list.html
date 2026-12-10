@@ -19,6 +19,7 @@
             <tr>
             <th>名前</th>
             <th>本のタイトル</th>
+            <th>status</th>
             <th>貸出日</th>
             <th>返却期限</th>
             </tr>
@@ -27,6 +28,7 @@
             {% for item in items %}
             <tr>
             <td>{{ item.member }}</td>
+            <td>{{ item.book }}</td>
             <td>{{ item.book }}</td>
             <td>{{ item.loan_date }}</td>
             <td>{{ item.due_date }}</td>
