@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Order, User, Product
+from models import Order, User, Book
 from datetime import datetime
 
 # Blueprintの作成
@@ -22,7 +22,7 @@ def add():
         return redirect(url_for('order.list'))
     
     users = User.select()
-    products = Product.select()
+    products = Book.select()
     return render_template('order_add.html', users=users, products=products)
 
 
@@ -39,5 +39,5 @@ def edit(order_id):
         return redirect(url_for('order.list'))
 
     users = User.select()
-    products = Product.select()
+    products = Book.select()
     return render_template('order_edit.html', order=order, users=users, products=products)

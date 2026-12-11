@@ -1,14 +1,14 @@
 from peewee import SqliteDatabase
 from .db import db
 from .user import User
-from .product import Product
+from .book import Book  # Book に変更
 from .order import Order
 from .loan import Loan
 
 # モデルのリストを定義しておくと、後でまとめて登録しやすくなります
 MODELS = [
     User,
-    Product,
+    Book,  # Book に変更
     Order,
     Loan
 ]
