@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>貸し出し登録</title>
+</head>
+<body>
+    <h1>貸し出し登録</h1>
+
+    <form method="POST">
+        <label>名前：</label>
+        <input type="text" name="member" required>
+        <br>
+
+        <label>本のタイトル</label>
+        <input type="text" name="book" required>
+        <br>
+
+        <button type="submit">登録</button>
+    </form>
+
+    <a href="{{ url_for('loan.list') }}">一覧に戻る</a>
+</body>
+</html>
